@@ -15,6 +15,10 @@ An 8D audio effect with a head in it. Drag a sound around the head, over it, beh
 
 ![In one ear, out the other](docs/through.png)
 
+## Install
+
+[Audio by Fintonlabs](https://github.com/justynroberts/audio-by-fintonlabs) installs Headcase on Mac and Windows and keeps it up to date. For a Mac there is also a [disk image](https://github.com/justynroberts/headcase/releases/latest) with the VST3, the AU and a standalone app. You need macOS 11 or newer, or 64-bit Windows 10 or newer.
+
 ## Build on a Mac
 
 You need Xcode's command line tools and CMake 3.22 or newer (`brew install cmake`).
