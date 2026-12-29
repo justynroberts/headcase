@@ -47,6 +47,18 @@ juce_add_plugin(Headcase
     VST3_CATEGORIES Fx Spatial
     AU_MAIN_TYPE kAudioUnitType_Effect)
 
+# CLAP, through clap-juce-extensions: a local checkout with -DHEADCASE_CLAP_PATH, otherwise the pinned commit is fetched.
+# CLAP_ID never changes: hosts find the plug-in by it.
+set(HEADCASE_CLAP_PATH "" CACHE PATH "Path to a clap-juce-extensions checkout (optional)")
+if(HEADCASE_CLAP_PATH)
+    add_subdirectory("${HEADCASE_CLAP_PATH}" clap-juce-extensions EXCLUDE_FROM_ALL)
+else()
+    include(FetchContent)
+    FetchContent_Declare(clap-juce-extensions GIT_REPOSITORY https://github.com/free-audio/clap-juce-extensions.git GIT_TAG 7adee3a1bd4684d4caa5601100e364abccff4b4d)
+    FetchContent_MakeAvailable(clap-juce-extensions)
+endif()
+clap_juce_extensions_plugin(TARGET Headcase CLAP_ID "com.fintonlabs.headcase" CLAP_FEATURES audio-effect stereo)
+
 juce_add_binary_data(HeadcaseAssets SOURCES
     assets/Barlow-Regular.ttf assets/Barlow-Medium.ttf assets/Barlow-SemiBold.ttf
     assets/head-top.png assets/head-side.png
